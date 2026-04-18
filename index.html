@@ -60,8 +60,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 .badge-Small_Cards{background:#dde8fb;color:#1a3d8f;}
 .badge-Paper_Goods{background:#e8f0e0;color:#3B6D11;}
 .badge-Cups{background:#e0eaf5;color:#185FA5;}
+.badge-Tote_Bags{background:#e8dcc8;color:#6b4423;}
 .badge-Fabric_Goods{background:#fce4d6;color:#8B4513;}
 .badge-Keychains{background:#f5e8f5;color:#7a3d8e;}
+.badge-Flowers{background:#ffe0ec;color:#a8336b;}
 
 .sold-flash{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,209,215,.92);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:1.4rem;font-weight:700;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5;}
 .sold-flash.show{opacity:1;}
@@ -292,14 +294,58 @@ var CAT_LABELS = {
   Printed_Stickers:'Printed Stickers', Vinyl_Stickers:'Vinyl Stickers',
   Buttons:'Buttons', Large_Cards:'Large Cards', Medium_Cards:'Medium Cards',
   Small_Cards:'Small Cards', Paper_Goods:'Paper Goods', Cups:'Cups',
-  Fabric_Goods:'Fabric Goods', Keychains:'Keychains'
+  Tote_Bags:'Tote Bags', Fabric_Goods:'Fabric Goods', Keychains:'Keychains',
+  Flowers:'Flowers'
 };
-var CAT_ORDER = ['Printed_Stickers','Vinyl_Stickers','Buttons','Large_Cards','Medium_Cards','Small_Cards','Paper_Goods','Cups','Fabric_Goods','Keychains'];
+var CAT_ORDER = ['Printed_Stickers','Vinyl_Stickers','Buttons','Large_Cards','Medium_Cards','Small_Cards','Paper_Goods','Cups','Tote_Bags','Fabric_Goods','Keychains','Flowers'];
 var CAT_EMOJI = {
   Printed_Stickers:'\ud83c\udfa8', Vinyl_Stickers:'\u2728', Buttons:'\ud83e\udea1',
   Large_Cards:'\ud83d\udc8c', Medium_Cards:'\ud83d\udc8c', Small_Cards:'\ud83d\udc8c',
-  Paper_Goods:'\ud83d\udcdc', Cups:'\u2615', Fabric_Goods:'\ud83e\uddf5', Keychains:'\ud83d\udd11'
+  Paper_Goods:'\ud83d\udcdc', Cups:'\u2615', Tote_Bags:'\ud83d\udc5c',
+  Fabric_Goods:'\ud83e\uddf5', Keychains:'\ud83d\udd11', Flowers:'\ud83c\udf38'
 };
+var CAT_COLORS = {
+  Printed_Stickers:'#c4622d', Vinyl_Stickers:'#8b1a6b', Buttons:'#b8860b',
+  Large_Cards:'#1a6b63', Medium_Cards:'#1a5a7a', Small_Cards:'#1a3d8f',
+  Paper_Goods:'#6b7c5e', Cups:'#185FA5', Tote_Bags:'#6b4423',
+  Fabric_Goods:'#8B4513', Keychains:'#7a3d8e', Flowers:'#a8336b'
+};
+
+function hexToTint(hex) {
+  hex = String(hex || '#888').replace('#','');
+  if (hex.length !== 6) return '#f0f0f0';
+  var r = parseInt(hex.substring(0,2),16);
+  var g = parseInt(hex.substring(2,4),16);
+  var b = parseInt(hex.substring(4,6),16);
+  var mix = 0.82;
+  r = Math.round(r*(1-mix) + 255*mix);
+  g = Math.round(g*(1-mix) + 255*mix);
+  b = Math.round(b*(1-mix) + 255*mix);
+  var pad = function(x){ x=x.toString(16); return x.length<2?'0'+x:x; };
+  return '#' + pad(r) + pad(g) + pad(b);
+}
+
+function registerUnknownCategories(products) {
+  var palette = ['#a8336b', '#5b8c5a', '#2d6a8f', '#c47cc4', '#c4845a', '#7c3f8f', '#8f5a2d', '#3f7c7c'];
+  var styleEl = document.getElementById('dyn-cat-styles') || (function(){
+    var s = document.createElement('style'); s.id = 'dyn-cat-styles'; document.head.appendChild(s); return s;
+  })();
+  var css = '';
+  var added = 0;
+  (products || []).forEach(function(p) {
+    var cat = p.category;
+    if (!cat || CAT_LABELS[cat]) return;
+    var pretty = cat.replace(/_/g, ' ');
+    CAT_LABELS[cat] = pretty;
+    CAT_EMOJI[cat] = '\ud83d\udce6';
+    var color = palette[added % palette.length];
+    CAT_COLORS[cat] = color;
+    if (CAT_ORDER.indexOf(cat) === -1) CAT_ORDER.push(cat);
+    css += '.badge-' + cat + '{background:' + hexToTint(color) + ';color:' + color + ';}';
+    added++;
+  });
+  if (css) styleEl.textContent += css;
+}
 
 var allProducts = [];
 var allSales = [];
@@ -341,6 +387,7 @@ function loadStoredProducts() {
     var raw = localStorage.getItem(STORAGE_PRODUCTS);
     allProducts = raw ? JSON.parse(raw) : [];
   } catch(e) { allProducts = []; }
+  registerUnknownCategories(allProducts);
 }
 function saveSales() {
   try { localStorage.setItem(STORAGE_SALES, JSON.stringify(allSales)); }
@@ -722,6 +769,7 @@ function handleProductImport(input) {
         p.price = parseFloat(p.price) || 0;
       });
       allProducts = valid;
+      registerUnknownCategories(allProducts);
       saveProducts();
       toast(valid.length + ' products imported!');
       renderDataPage();
