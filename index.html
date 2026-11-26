@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="Craft Show"/>
+<meta name="apple-mobile-web-app-title" content="Craft Seller"/>
 <link rel="manifest" href="./manifest.json"/>
 <link rel="apple-touch-icon" href="./icon-192.png"/>
 <title>Craft Show Seller</title>
@@ -18,29 +18,37 @@
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;}
 
+/* ── Header ── */
 .header{background:var(--pink);color:var(--ink);padding:0 1rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px var(--shadow);}
 .logo{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:.4rem;}
 .nav{display:flex;gap:.2rem;}
 .nav-btn{background:transparent;border:none;color:rgba(0,0,0,.5);font-size:.8rem;font-weight:600;padding:.45rem .7rem;border-radius:6px;cursor:pointer;-webkit-appearance:none;}
 .nav-btn.active{background:var(--ink);color:var(--pink);}
 
+/* ── Pages ── */
 .page{display:none;padding:1rem;max-width:900px;margin:0 auto;}
 .page.active{display:block;}
 .page-title{font-size:1.5rem;font-weight:800;color:var(--ink);margin-bottom:1rem;}
 
+/* ── Buttons ── */
 .btn{display:inline-flex;align-items:center;gap:.3rem;padding:.55rem 1rem;border-radius:8px;border:none;font-size:.85rem;font-weight:600;cursor:pointer;-webkit-appearance:none;}
 .btn-primary{background:var(--ink);color:var(--pink);}
 .btn-secondary{background:#fff;color:var(--ink);border:1.5px solid #ddd;}
 .btn-danger{background:#c0392b;color:#fff;}
 .btn-amber{background:#BA7517;color:#fff;}
+.btn-deal{background:#a8336b;color:#fff;}
+.btn-deal.active{background:#6b1442;}
 .btn-sm{padding:.35rem .7rem;font-size:.78rem;}
 
+/* ── Category tabs (horizontal scroll on iPad) ── */
 .cat-tabs{display:flex;gap:.4rem;margin-bottom:1rem;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:.3rem;}
 .cat-tab{padding:.4rem .9rem;border-radius:18px;border:1.5px solid #ddd;background:#fff;font-size:.8rem;font-weight:500;cursor:pointer;white-space:nowrap;flex-shrink:0;-webkit-appearance:none;}
 .cat-tab.active{background:var(--ink);color:var(--pink);border-color:var(--ink);}
 
+/* ── Product grid (bigger touch targets for iPad) ── */
 .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.75rem;}
 
+/* ── Sell card ── */
 .sell-card{background:#fff;border:2px solid #eee;border-radius:12px;overflow:hidden;position:relative;-webkit-user-select:none;user-select:none;}
 .sell-card:active:not(.oos){transform:scale(0.97);}
 .sell-card.oos{opacity:.35;}
@@ -52,6 +60,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 .sell-stock{font-size:.7rem;color:#888;margin-top:.1rem;}
 .sell-cat-badge{display:inline-block;font-size:.62rem;font-weight:600;padding:.1rem .4rem;border-radius:8px;margin-bottom:.25rem;text-transform:uppercase;letter-spacing:.03em;}
 
+/* Category badge colors */
 .badge-Printed_Stickers{background:#FFD1D7;color:#7a1020;}
 .badge-Vinyl_Stickers{background:#f5d0f5;color:#6b0d6b;}
 .badge-Buttons{background:#fef3d6;color:#7a5a00;}
@@ -65,15 +74,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 .badge-Keychains{background:#f5e8f5;color:#7a3d8e;}
 .badge-Flowers{background:#ffe0ec;color:#a8336b;}
 
+/* ── Quick-sell buttons ── */
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.75rem;}
+.quick-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:105px;padding:.85rem;background:#fff;border:2px solid var(--border);border-radius:14px;cursor:pointer;color:var(--ink);font-family:inherit;overflow:hidden;-webkit-appearance:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;}
+.quick-btn:active{transform:scale(.97);}
+.quick-name{font-weight:700;font-size:.92rem;}
+.quick-price{font-size:1.2rem;font-weight:800;}
+.btn-row{display:grid;grid-template-columns:1fr 3.9rem 3.1rem 4.1rem 4.1rem 2.2rem;gap:.35rem;margin-bottom:.4rem;align-items:center;}
+.btn-row .form-input{padding:.4rem .3rem;min-width:0;font-size:16px;}
+.btn-row-head{font-size:.65rem;font-weight:700;color:#888;text-transform:uppercase;}
+
+/* ── Sold flash ── */
 .sold-flash{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,209,215,.92);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:1.4rem;font-weight:700;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5;}
 .sold-flash.show{opacity:1;}
 
+/* ── Sell header ── */
 .sell-header{background:var(--ink);color:#fff;border-radius:12px;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem;}
 .sell-total{font-size:1.8rem;font-weight:900;color:var(--pink);}
 .sell-lbl{font-size:.75rem;opacity:.7;}
 .sell-count{font-size:1.3rem;font-weight:700;}
 .sell-net{font-size:1.2rem;font-weight:700;color:var(--pink);}
 
+/* ── Sales log ── */
 .section-lbl{font-size:.78rem;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.6rem;margin-top:1rem;}
 .sale-item{display:flex;justify-content:space-between;align-items:center;padding:.5rem .65rem;border-radius:8px;background:#fff;margin-bottom:.3rem;border:1px solid #eee;font-size:.82rem;}
 .sale-item.returned{opacity:.4;}
@@ -82,24 +104,34 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 .sale-price{font-weight:700;color:#555;}
 .sale-price.crossed{text-decoration:line-through;color:#aaa;}
 .ret-badge{font-size:.6rem;font-weight:600;padding:1px 5px;border-radius:4px;background:var(--pink);color:var(--ink);}
+.deal-badge{font-size:.6rem;font-weight:700;padding:1px 5px;border-radius:4px;background:#a8336b;color:#fff;margin-left:.3rem;}
+.deal-banner{display:none;align-items:center;justify-content:space-between;gap:.75rem;background:#fce4ef;border:1.5px solid #a8336b;border-radius:10px;padding:.65rem .9rem;margin-bottom:.75rem;}
+.deal-banner.open{display:flex;}
+.deal-banner-text{font-size:.9rem;font-weight:700;color:#6b1442;}
+.deal-banner-count{font-size:1.1rem;font-weight:900;color:#a8336b;}
+.deal-cancel{background:#fff;border:1.5px solid #a8336b;color:#6b1442;font-size:.78rem;font-weight:600;padding:.35rem .8rem;border-radius:8px;cursor:pointer;-webkit-appearance:none;}
 .sale-edit-btn{padding:2px 7px;border-radius:5px;border:1.5px solid #ddd;background:#fff;font-size:.7rem;font-weight:600;cursor:pointer;color:#888;-webkit-appearance:none;}
 
+/* ── Search ── */
 .search-bar{margin-bottom:.75rem;}
 .search-input{width:100%;padding:.5rem .8rem .5rem 2rem;border:1.5px solid #ddd;border-radius:8px;font-size:.85rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%23999' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") no-repeat 8px center;-webkit-appearance:none;}
 .search-input:focus{outline:none;border-color:var(--pink);}
 
+/* ── Modal ── */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;}
 .modal-overlay.open{display:flex;}
 .modal{background:#fff;border-radius:16px;padding:1.5rem;width:92%;max-width:480px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.15);}
 .modal-title{font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:1rem;}
 .modal-actions{display:flex;gap:.75rem;justify-content:flex-end;margin-top:1rem;padding-top:.75rem;border-top:1px solid #eee;}
 
+/* ── Forms ── */
 .form-group{margin-bottom:.85rem;}
 .form-label{display:block;font-size:.75rem;font-weight:600;color:var(--ink);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.04em;}
 .form-input{width:100%;padding:.55rem .75rem;border:1.5px solid #ddd;border-radius:8px;font-size:.85rem;background:#fff;color:var(--ink);-webkit-appearance:none;}
 .form-input:focus{outline:none;border-color:var(--pink);}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
 
+/* ── Radio options for sale edit ── */
 .radio-group{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.75rem;}
 .radio-opt{display:flex;align-items:flex-start;gap:.6rem;padding:.6rem .85rem;border:1.5px solid #ddd;border-radius:8px;cursor:pointer;}
 .radio-opt.selected{border-color:var(--pink);background:var(--warm);}
@@ -107,6 +139,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 .radio-label{font-weight:600;font-size:.82rem;}
 .radio-sub{font-size:.72rem;color:#888;margin-top:.1rem;}
 
+/* ── Data page ── */
 .data-card{background:#fff;border:1.5px solid #eee;border-radius:12px;padding:1.25rem;margin-bottom:1rem;}
 .data-card-title{font-weight:700;font-size:.95rem;margin-bottom:.5rem;}
 .data-card p{font-size:.82rem;color:#666;line-height:1.5;margin-bottom:.75rem;}
@@ -115,22 +148,24 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 .status-warn{background:#FFF3CD;color:#856404;border:1px solid #ffc107;}
 .status-empty{background:#f5f5f5;color:#888;border:1px solid #ddd;}
 
+/* ── Toast ── */
 .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:var(--pink);padding:.65rem 1.1rem;border-radius:10px;font-size:.82rem;font-weight:500;z-index:999;opacity:0;transition:all .3s;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:340px;text-align:center;}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
 .toast.error{background:#c0392b;color:#fff;}
 .toast.warning{background:#BA7517;color:#fff;}
 .toast.info{background:#185FA5;color:#fff;}
 
+/* ── Empty state ── */
 .empty-state{text-align:center;padding:2.5rem 1rem;color:#aaa;}
-.empty-emoji{font-size:2.5rem;margin-bottom:.5rem;}
 
+/* ── Top row ── */
 .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem;}
 .sell-top{display:flex;gap:.5rem;margin-bottom:.75rem;align-items:center;flex-wrap:wrap;}
 
+/* ── Show all sales toggle ── */
 .sales-toggle{background:none;border:none;color:#185FA5;font-size:.78rem;font-weight:600;cursor:pointer;padding:.3rem 0;-webkit-appearance:none;}
 
-#pwa-ready-banner{display:none;background:#e8f5e8;border:1px solid #a5d6a7;color:#2e7d32;text-align:center;padding:.5rem;font-size:.82rem;font-weight:600;}
-
+/* ── Responsive ── */
 @media(max-width:600px){
   .product-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
   .sell-emoji{height:65px;font-size:1.8rem;}
@@ -139,20 +174,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 </head>
 <body>
 
-<div id="pwa-ready-banner">Ready for offline use! Tap Share then "Add to Home Screen"</div>
-
 <header class="header">
-  <div class="logo">&#127880; <span style="font-weight:800;">Craft Show</span> Seller</div>
+  <div class="logo"><span style="font-weight:800;">Craft Show</span> Seller</div>
   <nav class="nav">
     <button class="nav-btn active" onclick="showPage('sell',this)" id="nav-sell">Sell</button>
-    <button class="nav-btn" onclick="showPage('products',this)" id="nav-products">Products</button>
     <button class="nav-btn" onclick="showPage('data',this)" id="nav-data">Data</button>
   </nav>
 </header>
 
+<div id="export-warning" style="display:none;background:#fff3cd;border:1.5px solid #ffc107;padding:.75rem 1rem;border-radius:6px;margin:.5rem 0;font-size:.95rem;">
+  <strong>Unsaved sales:</strong> You have sales that haven't been exported yet. Export now to avoid losing data if Safari clears storage.
+  <button onclick="exportSales()" style="margin-left:.75rem;padding:2px 12px;cursor:pointer;border:1px solid #856404;border-radius:4px;background:#ffeeba;font-size:.9rem;">Export Now</button>
+</div>
+
+<!-- ═══ SELL PAGE ═══ -->
 <div class="page active" id="page-sell">
   <div id="sell-setup" style="text-align:center;padding:2rem 1rem;">
-    <div class="empty-emoji">&#128234;</div>
     <p style="margin-bottom:.75rem;font-size:.9rem;color:#666;">Set up your show to start selling</p>
     <div class="form-group" style="max-width:320px;margin:0 auto .75rem;">
       <input class="form-input" id="show-name-input" placeholder="Show name (e.g. Spring Market)" style="text-align:center;"/>
@@ -161,9 +198,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
       <input class="form-input" id="show-venue-cost" type="number" step="0.01" min="0" placeholder="Venue cost $ (optional)" style="text-align:center;"/>
     </div>
     <button class="btn btn-primary" onclick="startShow()" style="font-size:.95rem;padding:.65rem 1.5rem;">Start Selling</button>
-    <div id="no-products-warning" style="display:none;margin-top:1rem;padding:.75rem;background:#FFF3CD;border:1px solid #ffc107;border-radius:8px;font-size:.82rem;color:#856404;">
-      No products loaded yet! Go to the <strong>Data</strong> tab to import your products first.
-    </div>
+    <div style="margin-top:.75rem;"><button class="btn btn-secondary btn-sm" onclick="openButtonEditor()">Edit Buttons</button></div>
   </div>
 
   <div id="sell-active" style="display:none;">
@@ -186,13 +221,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
     <div class="sell-top">
       <button class="btn btn-secondary btn-sm" onclick="undoLast()">Undo</button>
       <button class="btn btn-secondary btn-sm" onclick="exportSales()">Export Sales</button>
+      <button class="btn btn-secondary btn-sm" onclick="openButtonEditor()">Edit Buttons</button>
       <button class="btn btn-danger btn-sm" onclick="endShow()">End Show</button>
     </div>
+    <div class="quick-grid" id="sell-grid"></div>
+    <div class="section-lbl" style="margin-top:1.25rem;">Products</div>
     <div class="search-bar">
-      <input class="search-input" id="sell-search" placeholder="Search products..." oninput="renderSellGrid()"/>
+      <input class="search-input" id="sell-search" placeholder="Search products..." oninput="renderSellProducts()"/>
     </div>
     <div class="cat-tabs" id="sell-cat-tabs"></div>
-    <div class="product-grid" id="sell-grid"></div>
+    <div class="product-grid" id="sell-product-grid"></div>
     <div style="margin-top:1rem;">
       <div class="section-lbl">Recent Sales</div>
       <div id="sales-log"></div>
@@ -203,24 +241,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
   </div>
 </div>
 
-<div class="page" id="page-products">
-  <div class="top-row">
-    <h1 class="page-title" style="margin:0;font-size:1.3rem;">My Products</h1>
-    <span style="font-size:.8rem;color:#888;" id="product-count-label"></span>
-  </div>
-  <div class="search-bar">
-    <input class="search-input" id="product-search" placeholder="Search products..." oninput="renderProductList()"/>
-  </div>
-  <div class="cat-tabs" id="product-cat-tabs"></div>
-  <div id="product-list"></div>
-</div>
-
+<!-- ═══ DATA PAGE ═══ -->
 <div class="page" id="page-data">
   <h1 class="page-title" style="font-size:1.3rem;">Import &amp; Export</h1>
 
   <div class="data-card">
     <div class="data-card-title">Import Products from MacBook</div>
-    <p>Open the products file your MacBook sent you (via iMessage, email, or AirDrop). It's a small file that ends in <strong>.json</strong></p>
+    <p>On the MacBook, open Products and click Send Products to iPad. Then choose that <strong>.json</strong> file here.</p>
     <div class="data-status" id="product-status"></div>
     <input type="file" id="import-products-file" accept=".json,application/json" style="display:none;" onchange="handleProductImport(this)"/>
     <button class="btn btn-primary" onclick="document.getElementById('import-products-file').click()">Choose Products File</button>
@@ -235,9 +262,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 
   <div class="data-card">
     <div class="data-card-title">Clear Data</div>
-    <p>Remove all products or sales from this iPad. Your MacBook data is not affected.</p>
+    <p>Remove sales from this iPad. Your MacBook data is not affected.</p>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
-      <button class="btn btn-secondary btn-sm" onclick="clearProducts()">Clear Products</button>
       <button class="btn btn-secondary btn-sm" onclick="clearSales()">Clear Sales</button>
       <button class="btn btn-danger btn-sm" onclick="clearAll()">Clear Everything</button>
     </div>
@@ -247,10 +273,44 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
     <div class="data-card-title">About This App</div>
     <p>This is your offline Craft Show Seller for iPad. It works with no WiFi! All data is saved on this iPad.</p>
     <p><strong>Tip:</strong> Open this app at least once a week to keep your data safe. Safari may clear data from apps you haven't used in a while.</p>
-    <p style="font-size:.75rem;color:#aaa;">Version 1.1 PWA</p>
+    <p style="font-size:.75rem;color:#aaa;">Version 2.0</p>
   </div>
 </div>
 
+<!-- ═══ MODAL: CUSTOM AMOUNT ═══ -->
+<div class="modal-overlay" id="modal-custom">
+  <div class="modal">
+    <div class="modal-title">Custom Amount</div>
+    <div class="form-group">
+      <label class="form-label">Amount ($)</label>
+      <input class="form-input" id="custom-amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">What was it? (optional)</label>
+      <input class="form-input" id="custom-name" placeholder="e.g. Cup" maxlength="40"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('modal-custom')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCustomSale()">Add Sale</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: EDIT BUTTONS ═══ -->
+<div class="modal-overlay" id="modal-buttons">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-title">Edit Buttons</div>
+    <div style="font-size:.78rem;color:#888;margin-bottom:.75rem;">Items = how many pieces one tap sells. Material and Labor = your cost in dollars for one piece.</div>
+    <div id="button-editor"></div>
+    <button class="btn btn-secondary btn-sm" onclick="addDraftButton()">+ Add Button</button>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('modal-buttons')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveButtons()">Save Buttons</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: EDIT SALE ═══ -->
 <div class="modal-overlay" id="modal-sale-edit">
   <div class="modal">
     <div class="modal-title">Edit Sale</div>
@@ -259,11 +319,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
     <div class="radio-group">
       <label class="radio-opt" id="opt-return" onclick="pickSaleAction('return')">
         <input type="radio" name="sale-action" value="return"/>
-        <div><div class="radio-label">Return / Customer gave it back</div><div class="radio-sub">Removes sale, adds 1 back to stock</div></div>
+        <div><div class="radio-label">Return / Customer gave it back</div><div class="radio-sub">Removes the sale and counts it as a return</div></div>
       </label>
       <label class="radio-opt" id="opt-mistake" onclick="pickSaleAction('mistake')">
         <input type="radio" name="sale-action" value="mistake"/>
-        <div><div class="radio-label">Mistake - tapped wrong item</div><div class="radio-sub">Deletes sale, restores stock</div></div>
+        <div><div class="radio-label">Mistake — tapped wrong button</div><div class="radio-sub">Removes the sale</div></div>
       </label>
       <label class="radio-opt" id="opt-price" onclick="pickSaleAction('price')">
         <input type="radio" name="sale-action" value="price"/>
@@ -285,77 +345,39 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 <div class="toast" id="toast"></div>
 
 <script>
-var STORAGE_PRODUCTS = 'craftShowSeller_products';
+/* ═══════════════════════════════════════════════════════════════
+   CRAFT SHOW SELLER — Standalone iPad App
+   All data stored in localStorage. No server needed.
+   ═══════════════════════════════════════════════════════════════ */
+
+// ── Constants ──
 var STORAGE_SALES = 'craftShowSeller_sales';
 var STORAGE_SHOW = 'craftShowSeller_activeShow';
-var LOW = 3;
+var STORAGE_LAST_SHOW = 'craftShowSeller_lastShow';
+var STORAGE_BUTTONS = 'craftShowSeller_buttons';
+var STORAGE_PRODUCTS = 'craftShowSeller_products';
 
-var CAT_LABELS = {
-  Printed_Stickers:'Printed Stickers', Vinyl_Stickers:'Vinyl Stickers',
-  Buttons:'Buttons', Large_Cards:'Large Cards', Medium_Cards:'Medium Cards',
-  Small_Cards:'Small Cards', Paper_Goods:'Paper Goods', Cups:'Cups',
-  Tote_Bags:'Tote Bags', Fabric_Goods:'Fabric Goods', Keychains:'Keychains',
-  Flowers:'Flowers'
-};
-var CAT_ORDER = ['Printed_Stickers','Vinyl_Stickers','Buttons','Large_Cards','Medium_Cards','Small_Cards','Paper_Goods','Cups','Tote_Bags','Fabric_Goods','Keychains','Flowers'];
-var CAT_EMOJI = {
-  Printed_Stickers:'\ud83c\udfa8', Vinyl_Stickers:'\u2728', Buttons:'\ud83e\udea1',
-  Large_Cards:'\ud83d\udc8c', Medium_Cards:'\ud83d\udc8c', Small_Cards:'\ud83d\udc8c',
-  Paper_Goods:'\ud83d\udcdc', Cups:'\u2615', Tote_Bags:'\ud83d\udc5c',
-  Fabric_Goods:'\ud83e\uddf5', Keychains:'\ud83d\udd11', Flowers:'\ud83c\udf38'
-};
-var CAT_COLORS = {
-  Printed_Stickers:'#c4622d', Vinyl_Stickers:'#8b1a6b', Buttons:'#b8860b',
-  Large_Cards:'#1a6b63', Medium_Cards:'#1a5a7a', Small_Cards:'#1a3d8f',
-  Paper_Goods:'#6b7c5e', Cups:'#185FA5', Tote_Bags:'#6b4423',
-  Fabric_Goods:'#8B4513', Keychains:'#7a3d8e', Flowers:'#a8336b'
-};
+var DEFAULT_BUTTONS = [
+  {id:'qb_sticker1', name:'1 Sticker', price:2, quantity:1, materials_cost:0.25, labor_cost:0, category:'Stickers'},
+  {id:'qb_sticker3', name:'3 Stickers', price:5, quantity:3, materials_cost:0.25, labor_cost:0, category:'Stickers'},
+  {id:'qb_card_small', name:'Small Card', price:2, quantity:1, materials_cost:0.5, labor_cost:0, category:'Small_Cards'},
+  {id:'qb_card_medium', name:'Medium Card', price:3, quantity:1, materials_cost:0.4, labor_cost:0, category:'Medium_Cards'},
+  {id:'qb_card_large', name:'Large Card', price:5, quantity:1, materials_cost:0.6, labor_cost:0, category:'Large_Cards'}
+];
 
-function hexToTint(hex) {
-  hex = String(hex || '#888').replace('#','');
-  if (hex.length !== 6) return '#f0f0f0';
-  var r = parseInt(hex.substring(0,2),16);
-  var g = parseInt(hex.substring(2,4),16);
-  var b = parseInt(hex.substring(4,6),16);
-  var mix = 0.82;
-  r = Math.round(r*(1-mix) + 255*mix);
-  g = Math.round(g*(1-mix) + 255*mix);
-  b = Math.round(b*(1-mix) + 255*mix);
-  var pad = function(x){ x=x.toString(16); return x.length<2?'0'+x:x; };
-  return '#' + pad(r) + pad(g) + pad(b);
-}
-
-function registerUnknownCategories(products) {
-  var palette = ['#a8336b', '#5b8c5a', '#2d6a8f', '#c47cc4', '#c4845a', '#7c3f8f', '#8f5a2d', '#3f7c7c'];
-  var styleEl = document.getElementById('dyn-cat-styles') || (function(){
-    var s = document.createElement('style'); s.id = 'dyn-cat-styles'; document.head.appendChild(s); return s;
-  })();
-  var css = '';
-  var added = 0;
-  (products || []).forEach(function(p) {
-    var cat = p.category;
-    if (!cat || CAT_LABELS[cat]) return;
-    var pretty = cat.replace(/_/g, ' ');
-    CAT_LABELS[cat] = pretty;
-    CAT_EMOJI[cat] = '\ud83d\udce6';
-    var color = palette[added % palette.length];
-    CAT_COLORS[cat] = color;
-    if (CAT_ORDER.indexOf(cat) === -1) CAT_ORDER.push(cat);
-    css += '.badge-' + cat + '{background:' + hexToTint(color) + ';color:' + color + ';}';
-    added++;
-  });
-  if (css) styleEl.textContent += css;
-}
-
+// ── State ──
+var quickButtons = [];
 var allProducts = [];
-var allSales = [];
-var activeShow = null;
 var sellCatFilter = 'all';
-var productCatFilter = 'all';
+var buttonDraft = [];
+var allSales = [];
+var activeShow = null;  // {name, venue_cost, started}
+var lastShow = null;    // the most recently ended show — used by export after End Show
 var showAllSalesFlag = false;
 var tapping = {};
 var saleAction = null;
 
+// ── Helpers ──
 function esc(str) {
   return String(str).replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
@@ -374,24 +396,39 @@ function toast(msg, level) {
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+// A number box holding text like "$5" reads as empty, so catch it before saving
+function badNumberIn(selector) {
+  return Array.prototype.some.call(document.querySelectorAll(selector), function(el) { return el.validity.badInput; });
+}
+var BAD_NUMBER_MSG = 'Use numbers only, like 2 or 0.50 (no $ sign)';
+
 function uid() {
   return Date.now().toString(36) + Math.random().toString(36).substr(2, 6);
 }
 
-function saveProducts() {
-  try { localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(allProducts)); }
-  catch(e) { toast('Could not save products - storage may be full', 'error'); }
+function checkExportFreshness() {
+    var lastExport = localStorage.getItem('LAST_EXPORT_ISO');
+    var hasNew = allSales.length > 0 && (!lastExport ||
+        allSales.some(function(s) {
+            return s.time && new Date(s.time).getTime() > new Date(lastExport).getTime();
+        }));
+    var banner = document.getElementById('export-warning');
+    if (banner) banner.style.display = hasNew ? 'block' : 'none';
 }
+
+// ── Storage ──
 function loadStoredProducts() {
-  try {
-    var raw = localStorage.getItem(STORAGE_PRODUCTS);
-    allProducts = raw ? JSON.parse(raw) : [];
-  } catch(e) { allProducts = []; }
-  registerUnknownCategories(allProducts);
+  try { allProducts = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || []; }
+  catch(e) { allProducts = []; }
+}
+function loadButtons() {
+  var stored = null;
+  try { stored = JSON.parse(localStorage.getItem(STORAGE_BUTTONS)); } catch(e) {}
+  quickButtons = Array.isArray(stored) ? stored : DEFAULT_BUTTONS;
 }
 function saveSales() {
   try { localStorage.setItem(STORAGE_SALES, JSON.stringify(allSales)); }
-  catch(e) { toast('Could not save sales - storage may be full', 'error'); }
+  catch(e) { toast('Could not save sales — storage may be full', 'error'); }
 }
 function loadStoredSales() {
   try {
@@ -411,39 +448,60 @@ function loadActiveShow() {
     activeShow = raw ? JSON.parse(raw) : null;
   } catch(e) { activeShow = null; }
 }
+function saveLastShow() {
+  try {
+    if (lastShow) localStorage.setItem(STORAGE_LAST_SHOW, JSON.stringify(lastShow));
+  } catch(e) {}
+}
+function loadLastShow() {
+  try {
+    var raw = localStorage.getItem(STORAGE_LAST_SHOW);
+    lastShow = raw ? JSON.parse(raw) : null;
+  } catch(e) { lastShow = null; }
+}
 
+// ── Page switching ──
 function showPage(pg, btn) {
   document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
   document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
   document.getElementById('page-' + pg).classList.add('active');
   if (btn) btn.classList.add('active');
   if (pg === 'sell') renderSellPage();
-  if (pg === 'products') renderProductPage();
   if (pg === 'data') renderDataPage();
 }
 
+// ═══════════════════════════════════════════════════════════════
+// SELL PAGE
+// ═══════════════════════════════════════════════════════════════
 function renderSellPage() {
   if (activeShow) {
     document.getElementById('sell-setup').style.display = 'none';
     document.getElementById('sell-active').style.display = 'block';
     document.getElementById('sell-show-label').textContent = activeShow.name;
-    renderSellCatTabs();
     renderSellGrid();
+    renderSellCatTabs();
+    renderSellProducts();
     updateSellHeader();
     renderSalesLog();
   } else {
     document.getElementById('sell-setup').style.display = 'block';
     document.getElementById('sell-active').style.display = 'none';
-    var warn = document.getElementById('no-products-warning');
-    warn.style.display = allProducts.length === 0 ? 'block' : 'none';
   }
 }
 
 function startShow() {
   var name = document.getElementById('show-name-input').value.trim();
   if (!name) { toast('Please enter a show name', 'warning'); return; }
-  if (allProducts.length === 0) { toast('No products loaded! Go to Data tab to import products first.', 'warning'); return; }
   var venueCost = parseFloat(document.getElementById('show-venue-cost').value) || 0;
+  // Old sales are kept so a show can continue across sessions — but warn when
+  // they belong to a differently-named show, since totals and exports would mix
+  var leftover = allSales.filter(function(s) { return !s.returned && s.show_name && s.show_name !== name; });
+  if (leftover.length) {
+    var oldName = leftover[leftover.length - 1].show_name;
+    if (!confirm('You still have ' + leftover.length + ' sales from "' + oldName + '". Starting "' + name + '" will mix them together in totals and exports. Export and clear them from the Data tab first, or tap OK to continue anyway.')) {
+      return;
+    }
+  }
   activeShow = { name: name, venue_cost: venueCost, started: new Date().toISOString() };
   saveActiveShow();
   renderSellPage();
@@ -452,6 +510,9 @@ function startShow() {
 
 function endShow() {
   if (!confirm('End this show? Your sales are saved and you can still export them from the Data tab.')) return;
+  // Remember the ended show so a later export still carries its name and venue cost
+  lastShow = activeShow;
+  saveLastShow();
   activeShow = null;
   saveActiveShow();
   showAllSalesFlag = false;
@@ -461,92 +522,183 @@ function endShow() {
   toast('Show ended! Don\'t forget to export your sales.');
 }
 
-function renderSellCatTabs() {
-  var el = document.getElementById('sell-cat-tabs');
-  var html = '<button class="cat-tab' + (sellCatFilter === 'all' ? ' active' : '') + '" onclick="filterSellCat(\'all\',this)">All</button>';
-  CAT_ORDER.forEach(function(cat) {
-    var hasProducts = allProducts.some(function(p) { return p.category === cat; });
-    if (hasProducts) {
-      html += '<button class="cat-tab' + (sellCatFilter === cat ? ' active' : '') + '" onclick="filterSellCat(\'' + cat + '\',this)">' + (CAT_EMOJI[cat]||'') + ' ' + (CAT_LABELS[cat]||cat) + '</button>';
-    }
-  });
-  el.innerHTML = html;
-}
-
-function filterSellCat(cat, btn) {
-  sellCatFilter = cat;
-  document.querySelectorAll('#sell-cat-tabs .cat-tab').forEach(function(t) { t.classList.remove('active'); });
-  if (btn) btn.classList.add('active');
-  renderSellGrid();
-}
-
 function renderSellGrid() {
-  var grid = document.getElementById('sell-grid');
-  var list = sellCatFilter === 'all' ? allProducts : allProducts.filter(function(p) { return p.category === sellCatFilter; });
-  var searchVal = (document.getElementById('sell-search').value || '').toLowerCase().trim();
-  if (searchVal) {
-    list = list.filter(function(p) {
-      return p.name.toLowerCase().indexOf(searchVal) !== -1 || (p.emoji || '').indexOf(searchVal) !== -1;
-    });
-  }
-  if (!list.length) {
-    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-emoji">\ud83e\uddf5</div><p style="font-size:.85rem;">' + (searchVal ? 'No products match your search.' : 'No products here.') + '</p></div>';
-    return;
-  }
-  grid.innerHTML = list.map(function(p) {
-    var oos = p.stock <= 0;
-    var emoji = p.emoji || CAT_EMOJI[p.category] || '\ud83e\uddf5';
-    return '<div class="sell-card' + (oos ? ' oos' : '') + '" id="sc-' + esc(p.id) + '">'
-      + '<div class="sell-tap" onclick="' + (oos ? '' : "tapSell('" + esc(p.id) + "')") + '">'
-      + '<div class="sell-emoji">' + emoji + '</div>'
-      + '<div class="sell-info">'
-      + '<div class="sell-cat-badge badge-' + esc(p.category) + '">' + (CAT_LABELS[p.category] || esc(p.category)) + '</div>'
-      + '<div class="sell-name">' + esc(p.name) + '</div>'
-      + '<div class="sell-price">$' + Number(p.price).toFixed(2) + '</div>'
-      + '<div class="sell-stock" id="ss-' + esc(p.id) + '">' + (oos ? 'Out of stock' : p.stock + ' left') + '</div>'
-      + '</div></div>'
-      + '<div class="sold-flash" id="fl-' + esc(p.id) + '">Sold!</div>'
-      + '</div>';
+  document.getElementById('sell-grid').innerHTML = quickButtons.map(function(b) {
+    return '<button class="quick-btn" onclick="tapQuick(\'' + esc(b.id) + '\')">'
+      + '<span class="quick-name">' + esc(b.name) + '</span>'
+      + '<span class="quick-price">$' + Number(b.price).toFixed(2) + '</span>'
+      + '<span class="sold-flash" id="fl-' + esc(b.id) + '">Sold!</span>'
+      + '</button>';
+  }).join('')
+  + '<button class="quick-btn" onclick="openCustomSale()">'
+  + '<span class="quick-name">Custom Amount</span><span class="quick-price">$ ?</span>'
+  + '</button>';
+}
+
+function catLabel(cat) { return String(cat || 'Other').replace(/_/g, ' '); }
+
+function renderSellCatTabs() {
+  var cats = [];
+  allProducts.forEach(function(p) { if (cats.indexOf(p.category) === -1) cats.push(p.category); });
+  if (cats.indexOf(sellCatFilter) === -1) sellCatFilter = 'all';
+  document.getElementById('sell-cat-tabs').innerHTML = ['all'].concat(cats).map(function(c) {
+    return '<button class="cat-tab' + (sellCatFilter === c ? ' active' : '') + '" data-cat="' + esc(c) + '" onclick="filterSellCat(this)">' + (c === 'all' ? 'All' : esc(catLabel(c))) + '</button>';
   }).join('');
 }
 
-function tapSell(id) {
+function filterSellCat(btn) {
+  sellCatFilter = btn.getAttribute('data-cat');
+  renderSellCatTabs();
+  renderSellProducts();
+}
+
+function renderSellProducts() {
+  var list = sellCatFilter === 'all' ? allProducts : allProducts.filter(function(p) { return p.category === sellCatFilter; });
+  var searchVal = (document.getElementById('sell-search').value || '').toLowerCase().trim();
+  if (searchVal) {
+    list = list.filter(function(p) { return p.name.toLowerCase().indexOf(searchVal) !== -1; });
+  }
+  var grid = document.getElementById('sell-product-grid');
+  if (!list.length) {
+    var msg = allProducts.length ? 'No products match.' : 'No products yet. Go to the Data tab to import them.';
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p style="font-size:.85rem;">' + msg + '</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(p) {
+    return '<button class="quick-btn" onclick="tapProduct(\'' + esc(p.id) + '\')">'
+      + '<span class="quick-name">' + esc(p.name) + '</span>'
+      + '<span class="quick-price">$' + Number(p.price).toFixed(2) + '</span>'
+      + '<span class="sold-flash" id="fl-' + esc(p.id) + '">Sold!</span>'
+      + '</button>';
+  }).join('');
+}
+
+function tapProduct(id) {
   if (tapping[id]) return;
   var p = allProducts.find(function(x) { return x.id === id; });
-  if (!p || p.stock <= 0) return;
+  if (!p) return;
   tapping[id] = true;
-
+  setTimeout(function() { tapping[id] = false; }, 400);
   var fl = document.getElementById('fl-' + id);
   if (fl) { fl.classList.add('show'); setTimeout(function() { fl.classList.remove('show'); }, 500); }
+  recordSale({ product_id: p.id, product_name: p.name, category: p.category, price: p.price,
+    quantity: 1, materials_cost: p.materials_cost || 0, labor_cost: 0 });
+}
 
-  var sale = {
+function recordSale(item) {
+  allSales.push({
     sale_id: uid(),
-    product_id: p.id,
-    product_name: p.name,
-    category: p.category,
-    price: p.price,
-    materials_cost: p.materials_cost || 0,
+    product_id: item.product_id,
+    product_name: item.product_name,
+    category: item.category,
+    price: item.price,
+    quantity: item.quantity,
+    materials_cost: item.materials_cost,
+    labor_cost: item.labor_cost,
     time: new Date().toISOString(),
     returned: false,
     show_name: activeShow ? activeShow.name : ''
-  };
-  allSales.push(sale);
+  });
   saveSales();
-
-  p.stock = Math.max(0, p.stock - 1);
-  saveProducts();
-
-  var ss = document.getElementById('ss-' + id);
-  if (ss) ss.textContent = p.stock <= 0 ? 'Out of stock' : p.stock + ' left';
-  var sc = document.getElementById('sc-' + id);
-  if (sc && p.stock <= 0) sc.classList.add('oos');
-
-  if (p.stock === LOW) toast(p.name + ' - only ' + p.stock + ' left!', 'warning');
-
   updateSellHeader();
   renderSalesLog();
+  checkExportFreshness();
+}
 
+function tapQuick(id) {
+  if (tapping[id]) return;
+  var b = quickButtons.find(function(x) { return x.id === id; });
+  if (!b) return;
+  tapping[id] = true;
   setTimeout(function() { tapping[id] = false; }, 400);
+
+  // Flash
+  var fl = document.getElementById('fl-' + id);
+  if (fl) { fl.classList.add('show'); setTimeout(function() { fl.classList.remove('show'); }, 500); }
+
+  recordSale({ product_id: b.id, product_name: b.name, category: b.category, price: b.price,
+    quantity: b.quantity, materials_cost: Math.round(b.materials_cost * b.quantity * 100) / 100,
+    labor_cost: Math.round((b.labor_cost || 0) * b.quantity * 100) / 100 });
+}
+
+function openCustomSale() {
+  document.getElementById('custom-amount').value = '';
+  document.getElementById('custom-name').value = '';
+  openModal('modal-custom');
+}
+
+function saveCustomSale() {
+  if (!document.getElementById('modal-custom').classList.contains('open')) return;
+  var amount = parseFloat(document.getElementById('custom-amount').value);
+  if (!amount || amount <= 0) { toast('Please enter an amount', 'warning'); return; }
+  closeModal('modal-custom');
+  var name = document.getElementById('custom-name').value.trim() || 'Custom amount';
+  recordSale({ product_id: 'CUSTOM', product_name: name, category: 'Other', price: amount, quantity: 1, materials_cost: 0, labor_cost: 0 });
+  toast('Sale added');
+}
+
+// ── Edit quick buttons ──
+function openButtonEditor() {
+  buttonDraft = quickButtons.map(function(b) { return Object.assign({ labor_cost: 0 }, b); });
+  renderButtonEditor();
+  openModal('modal-buttons');
+}
+
+function renderButtonEditor() {
+  var field = function(i, key, type, label) {
+    return '<input class="form-input" aria-label="' + label + '" type="' + type + '"' + (type === 'number' ? ' min="0" step="' + (key === 'quantity' ? '1' : '0.01') + '"' : '')
+      + ' value="' + esc(buttonDraft[i][key]) + '" oninput="buttonDraft[' + i + '].' + key + '=this.value"/>';
+  };
+  document.getElementById('button-editor').innerHTML =
+    '<div class="btn-row btn-row-head"><div>Name</div><div>Price</div><div>Items</div><div>Material</div><div>Labor</div><div></div></div>'
+    + buttonDraft.map(function(b, i) {
+      return '<div class="btn-row">' + field(i, 'name', 'text', 'Name')
+        + field(i, 'price', 'number', 'Price') + field(i, 'quantity', 'number', 'Items') + field(i, 'materials_cost', 'number', 'Material') + field(i, 'labor_cost', 'number', 'Labor')
+        + '<button class="btn btn-danger btn-sm" onclick="removeDraftButton(' + i + ')">×</button></div>';
+    }).join('');
+}
+
+function addDraftButton() {
+  if (badNumberIn('#button-editor input')) { toast(BAD_NUMBER_MSG, 'warning'); return; }
+  buttonDraft.push({ id: '', name: '', price: '', quantity: 1, materials_cost: 0, labor_cost: 0, category: '' });
+  renderButtonEditor();
+}
+
+function removeDraftButton(i) {
+  buttonDraft.splice(i, 1);
+  renderButtonEditor();
+}
+
+function saveButtons() {
+  if (badNumberIn('#button-editor input')) { toast(BAD_NUMBER_MSG, 'warning'); return; }
+  var cleaned = [];
+  for (var i = 0; i < buttonDraft.length; i++) {
+    var b = buttonDraft[i];
+    var name = String(b.name || '').trim();
+    var price = Math.round(parseFloat(b.price) * 100) / 100;
+    var orig = quickButtons.find(function(x) { return x.id === b.id; });
+    if (!name || !(price > 0)) { toast('Every button needs a name and a price above 0', 'warning'); return; }
+    cleaned.push({
+      id: b.id || 'qb_' + uid(),
+      name: name,
+      price: price,
+      quantity: Math.max(1, parseInt(b.quantity) || 1),
+      materials_cost: Math.max(0, parseFloat(b.materials_cost) || 0),
+      labor_cost: Math.max(0, parseFloat(b.labor_cost) || 0),
+      // A renamed or new button reports under its own name in Sales by Category
+      category: (orig && orig.name === name && orig.category) || name
+    });
+  }
+  try { localStorage.setItem(STORAGE_BUTTONS, JSON.stringify(cleaned)); }
+  catch(e) { toast('Could not save buttons — storage may be full', 'error'); return; }
+  quickButtons = cleaned;
+  closeModal('modal-buttons');
+  renderSellGrid();
+  toast('Buttons saved');
+}
+
+function countItems(sales) {
+  return sales.reduce(function(t, s) { return t + (s.quantity || 1); }, 0);
 }
 
 function updateSellHeader() {
@@ -554,31 +706,32 @@ function updateSellHeader() {
   var gross = active.reduce(function(t, s) { return t + s.price; }, 0);
   var matCost = active.reduce(function(t, s) { return t + (parseFloat(s.materials_cost) || 0); }, 0);
   var venueCost = activeShow ? (parseFloat(activeShow.venue_cost) || 0) : 0;
-  var net = gross - matCost - venueCost;
+  var laborCost = active.reduce(function(t, s) { return t + (parseFloat(s.labor_cost) || 0); }, 0);
+  var net = gross - matCost - laborCost - venueCost;
   document.getElementById('sell-total').textContent = '$' + gross.toFixed(2);
   document.getElementById('sell-net').textContent = '$' + net.toFixed(2);
-  document.getElementById('sell-count').textContent = active.length;
+  document.getElementById('sell-count').textContent = countItems(active);
 }
 
 function undoLast() {
   var active = allSales.filter(function(s) { return !s.returned; });
   if (!active.length) { toast('Nothing to undo'); return; }
   var last = active[active.length - 1];
-  last.returned = true;
-  saveSales();
 
-  var p = allProducts.find(function(x) { return x.id === last.product_id; });
-  if (p) {
-    p.stock += 1;
-    saveProducts();
-    var ss = document.getElementById('ss-' + p.id);
-    if (ss) ss.textContent = p.stock + ' left';
-    var sc = document.getElementById('sc-' + p.id);
-    if (sc) sc.classList.remove('oos');
-  }
+  // A bundled deal is undone as a whole, never a half-bundle
+  var group = last.deal_id
+    ? allSales.filter(function(s) { return !s.returned && s.deal_id === last.deal_id; })
+    : [last];
+
+  group.forEach(function(s) {
+    s.returned = true;
+    // An undo is a mis-tap, not a customer return — keep it out of the Returns stat
+    s.voided = true;
+  });
+  saveSales();
   updateSellHeader();
   renderSalesLog();
-  toast('Sale undone');
+  toast(last.deal_id ? 'Deal undone' : 'Sale undone');
 }
 
 function toggleAllSales() {
@@ -591,7 +744,7 @@ function renderSalesLog() {
   var toggleWrap = document.getElementById('sales-toggle-wrap');
   var toggleBtn = document.getElementById('sales-toggle-btn');
   if (!allSales.length) {
-    log.innerHTML = '<div style="text-align:center;color:#aaa;padding:1rem;font-size:.82rem;">No sales yet - tap a product!</div>';
+    log.innerHTML = '<div style="text-align:center;color:#aaa;padding:1rem;font-size:.82rem;">No sales yet — tap a button or a product!</div>';
     toggleWrap.style.display = 'none';
     return;
   }
@@ -606,7 +759,7 @@ function renderSalesLog() {
   log.innerHTML = display.map(function(s) {
     return '<div class="sale-item' + (s.returned ? ' returned' : '') + '">'
       + '<div style="flex:1;">'
-      + '<div class="sale-name">' + esc(s.product_name) + (s.returned ? ' <span class="ret-badge">returned</span>' : '') + '</div>'
+      + '<div class="sale-name">' + esc(s.product_name) + (s.deal_id ? ' <span class="deal-badge">deal</span>' : '') + (s.returned ? ' <span class="ret-badge">returned</span>' : '') + '</div>'
       + '<div class="sale-time">' + new Date(s.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) + '</div>'
       + '</div>'
       + '<div style="display:flex;align-items:center;gap:.4rem;">'
@@ -616,11 +769,13 @@ function renderSalesLog() {
   }).join('');
 }
 
+// ── Sale edit modal ──
 function openSaleEdit(saleId) {
   var sale = allSales.find(function(s) { return s.sale_id === saleId; });
   if (!sale) return;
   document.getElementById('sale-edit-info').innerHTML =
-    '<strong>' + esc(sale.product_name) + '</strong> &middot; $' + Number(sale.price).toFixed(2) + ' &middot; ' + new Date(sale.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    '<strong>' + esc(sale.product_name) + '</strong> · $' + Number(sale.price).toFixed(2) + ' · ' + new Date(sale.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+    + (sale.deal_id ? '<div style="margin-top:.35rem;font-size:.72rem;color:#6b1442;font-weight:600;">Part of a deal — a return or mistake undoes all the stickers in that deal.</div>' : '');
   document.querySelectorAll('.radio-opt').forEach(function(o) { o.classList.remove('selected'); });
   document.querySelectorAll('input[name="sale-action"]').forEach(function(r) { r.checked = false; });
   document.getElementById('price-fix-row').style.display = 'none';
@@ -644,16 +799,15 @@ function applySaleEdit() {
   if (!sale) return;
 
   if (saleAction === 'return' || saleAction === 'mistake') {
-    sale.returned = true;
-    var p = allProducts.find(function(x) { return x.id === sale.product_id; });
-    if (p) {
-      p.stock += 1;
-      saveProducts();
-      var ss = document.getElementById('ss-' + p.id);
-      if (ss) ss.textContent = p.stock + ' left';
-      var sc = document.getElementById('sc-' + p.id);
-      if (sc) sc.classList.remove('oos');
-    }
+    // Deal lines are undone as a whole so the deal price never breaks
+    var group = sale.deal_id
+      ? allSales.filter(function(s) { return !s.returned && s.deal_id === sale.deal_id; })
+      : [sale];
+    group.forEach(function(s) {
+      s.returned = true;
+      // A mistake is a mis-tap, not a customer return — keep it out of the Returns stat
+      if (saleAction === 'mistake') s.voided = true;
+    });
     toast(saleAction === 'return' ? 'Return recorded' : 'Sale removed');
   } else if (saleAction === 'price') {
     var np = parseFloat(document.getElementById('fix-price').value);
@@ -667,71 +821,14 @@ function applySaleEdit() {
   renderSalesLog();
 }
 
-function renderProductPage() {
-  renderProductCatTabs();
-  renderProductList();
-  var label = document.getElementById('product-count-label');
-  label.textContent = allProducts.length + ' product' + (allProducts.length !== 1 ? 's' : '') + ' loaded';
-}
-
-function renderProductCatTabs() {
-  var el = document.getElementById('product-cat-tabs');
-  var html = '<button class="cat-tab' + (productCatFilter === 'all' ? ' active' : '') + '" onclick="filterProductCat(\'all\',this)">All</button>';
-  CAT_ORDER.forEach(function(cat) {
-    var hasProducts = allProducts.some(function(p) { return p.category === cat; });
-    if (hasProducts) {
-      html += '<button class="cat-tab' + (productCatFilter === cat ? ' active' : '') + '" onclick="filterProductCat(\'' + cat + '\',this)">' + (CAT_EMOJI[cat]||'') + ' ' + (CAT_LABELS[cat]||cat) + '</button>';
-    }
-  });
-  el.innerHTML = html;
-}
-
-function filterProductCat(cat, btn) {
-  productCatFilter = cat;
-  document.querySelectorAll('#product-cat-tabs .cat-tab').forEach(function(t) { t.classList.remove('active'); });
-  if (btn) btn.classList.add('active');
-  renderProductList();
-}
-
-function renderProductList() {
-  var el = document.getElementById('product-list');
-  var list = productCatFilter === 'all' ? allProducts : allProducts.filter(function(p) { return p.category === productCatFilter; });
-  var searchVal = (document.getElementById('product-search').value || '').toLowerCase().trim();
-  if (searchVal) {
-    list = list.filter(function(p) {
-      return p.name.toLowerCase().indexOf(searchVal) !== -1 || (p.emoji || '').indexOf(searchVal) !== -1;
-    });
-  }
-  if (!list.length) {
-    el.innerHTML = '<div class="empty-state"><div class="empty-emoji">\ud83d\udce6</div><p style="font-size:.85rem;">' + (allProducts.length === 0 ? 'No products loaded yet. Go to the Data tab to import!' : 'No products match your search.') + '</p></div>';
-    return;
-  }
-  el.innerHTML = list.map(function(p) {
-    var emoji = p.emoji || CAT_EMOJI[p.category] || '\ud83e\uddf5';
-    var oos = p.stock <= 0;
-    var low = p.stock > 0 && p.stock <= LOW;
-    return '<div style="display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:8px;background:#fff;margin-bottom:.4rem;border:1px solid #eee;">'
-      + '<div style="font-size:1.5rem;width:36px;text-align:center;flex-shrink:0;">' + emoji + '</div>'
-      + '<div style="flex:1;min-width:0;">'
-      + '<div style="font-weight:600;font-size:.85rem;">' + esc(p.name) + '</div>'
-      + '<div style="font-size:.72rem;color:#888;">' + (CAT_LABELS[p.category] || esc(p.category)) + ' &middot; $' + Number(p.price).toFixed(2) + '</div>'
-      + '</div>'
-      + '<div style="text-align:right;flex-shrink:0;">'
-      + '<div style="font-weight:700;font-size:.85rem;">' + p.stock + '</div>'
-      + '<div style="font-size:.65rem;color:' + (oos ? '#A32D2D' : low ? '#856404' : '#888') + ';font-weight:' + (oos || low ? '600' : '400') + ';">' + (oos ? 'OUT' : low ? 'LOW' : 'in stock') + '</div>'
-      + '</div></div>';
-  }).join('');
-}
-
+// ═══════════════════════════════════════════════════════════════
+// DATA PAGE — Import & Export
+// ═══════════════════════════════════════════════════════════════
 function renderDataPage() {
   var ps = document.getElementById('product-status');
-  if (allProducts.length > 0) {
-    ps.className = 'data-status status-ok';
-    ps.textContent = allProducts.length + ' products loaded';
-  } else {
-    ps.className = 'data-status status-empty';
-    ps.textContent = 'No products loaded yet';
-  }
+  ps.className = 'data-status ' + (allProducts.length ? 'status-ok' : 'status-empty');
+  ps.textContent = allProducts.length ? allProducts.length + ' products loaded' : 'No products loaded yet';
+  // Sales status
   var ss = document.getElementById('sales-status');
   var activeSales = allSales.filter(function(s) { return !s.returned; });
   if (activeSales.length > 0) {
@@ -744,6 +841,7 @@ function renderDataPage() {
   }
 }
 
+// ── Import products ──
 function handleProductImport(input) {
   var file = input.files[0];
   if (!file) return;
@@ -752,68 +850,63 @@ function handleProductImport(input) {
     try {
       var data = JSON.parse(e.target.result);
       var products = Array.isArray(data) ? data : (data.products || []);
-      if (!products.length) {
-        toast('No products found in this file', 'error');
-        return;
-      }
       var valid = products.filter(function(p) { return p.name && p.price !== undefined && p.id; });
-      if (!valid.length) {
-        toast('File doesn\'t look like a products file', 'error');
-        return;
-      }
+      if (!valid.length) { toast('That is not a products file', 'error'); return; }
       valid.forEach(function(p) {
-        p.stock = p.stock !== undefined ? p.stock : 1;
-        p.category = p.category || 'Printed_Stickers';
-        p.materials_cost = p.materials_cost || 0;
-        p.emoji = p.emoji || '';
+        p.category = p.category || 'Other';
+        p.materials_cost = parseFloat(p.materials_cost) || 0;
         p.price = parseFloat(p.price) || 0;
       });
+      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(valid));
       allProducts = valid;
-      registerUnknownCategories(allProducts);
-      saveProducts();
       toast(valid.length + ' products imported!');
       renderDataPage();
     } catch(err) {
-      toast('Could not read this file - is it a .json products file?', 'error');
+      toast('Could not read this file — is it a .json products file?', 'error');
     }
   };
   reader.readAsText(file);
   input.value = '';
 }
 
+// ── Export sales ──
 function exportSales() {
   var activeSales = allSales.filter(function(s) { return !s.returned; });
   if (!activeSales.length) {
     toast('No sales to export yet!', 'warning');
     return;
   }
+  // After End Show, activeShow is gone — fall back to the remembered last show
+  var expShow = activeShow || lastShow;
   var exportData = {
     type: 'craft_show_sales',
     exported: new Date().toISOString(),
-    show_name: activeShow ? activeShow.name : 'Unknown Show',
-    venue_cost: activeShow ? activeShow.venue_cost : 0,
-    total_items: activeSales.length,
+    show_name: expShow ? expShow.name : 'Unknown Show',
+    venue_cost: expShow ? expShow.venue_cost : 0,
+    total_items: countItems(activeSales),
     gross_revenue: activeSales.reduce(function(t, s) { return t + s.price; }, 0),
-    sales: allSales
+    sales: allSales  // Include all (with returned flag) so MacBook has full picture
   };
   var json = JSON.stringify(exportData, null, 2);
   var blob = new Blob([json], { type: 'application/json' });
   var url = URL.createObjectURL(blob);
-  var showName = (activeShow ? activeShow.name : 'sales').replace(/[^a-zA-Z0-9]/g, '_').substring(0, 30);
-  var dateStr = new Date().toISOString().split('T')[0];
+  var showName = (expShow ? expShow.name : 'sales').replace(/[^a-zA-Z0-9]/g, '_').substring(0, 30);
+  var dateStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   var filename = 'craft_sales_' + showName + '_' + dateStr + '.json';
 
+  // Try native share (works on iPad Safari)
   if (navigator.share && navigator.canShare) {
     var file = new File([json], filename, { type: 'application/json' });
     if (navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: 'Craft Show Sales', text: 'Sales from ' + (activeShow ? activeShow.name : 'show') })
-        .then(function() { toast('Sales shared!'); })
+      navigator.share({ files: [file], title: 'Craft Show Sales', text: 'Sales from ' + (expShow ? expShow.name : 'show') })
+        .then(function() { localStorage.setItem('LAST_EXPORT_ISO', new Date().toISOString()); checkExportFreshness(); toast('Sales shared!'); })
         .catch(function(err) {
           if (err.name !== 'AbortError') fallbackDownload(url, filename);
         });
       return;
     }
   }
+  // Fallback: download link
   fallbackDownload(url, filename);
 }
 
@@ -825,17 +918,12 @@ function fallbackDownload(url, filename) {
   a.click();
   document.body.removeChild(a);
   setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  localStorage.setItem('LAST_EXPORT_ISO', new Date().toISOString());
+  checkExportFreshness();
   toast('Sales file saved! Send it to your MacBook via iMessage, email, or AirDrop.');
 }
 
-function clearProducts() {
-  if (!confirm('Remove all products from this iPad? This won\'t affect your MacBook.')) return;
-  allProducts = [];
-  saveProducts();
-  renderDataPage();
-  toast('Products cleared');
-}
-
+// ── Clear data ──
 function clearSales() {
   if (!confirm('Remove all sales from this iPad? Make sure you exported them first!')) return;
   allSales = [];
@@ -845,11 +933,9 @@ function clearSales() {
 }
 
 function clearAll() {
-  if (!confirm('Remove ALL data from this iPad (products AND sales)? Make sure you exported your sales first!')) return;
-  allProducts = [];
+  if (!confirm('Remove ALL sales and the current show from this iPad? Make sure you exported your sales first!')) return;
   allSales = [];
   activeShow = null;
-  saveProducts();
   saveSales();
   saveActiveShow();
   renderDataPage();
@@ -857,26 +943,21 @@ function clearAll() {
   toast('All data cleared');
 }
 
-// Register service worker for offline use
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').then(function(reg) {
-    // Show banner when ready (only in Safari, not when already installed)
-    if (!window.navigator.standalone) {
-      var banner = document.getElementById('pwa-ready-banner');
-      if (banner) {
-        banner.style.display = 'block';
-        setTimeout(function() { banner.style.display = 'none'; }, 8000);
-      }
-    }
-  }).catch(function(err) {
-    console.log('SW registration failed:', err);
-  });
-}
-
+// ═══════════════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════════════
+loadButtons();
 loadStoredProducts();
 loadStoredSales();
 loadActiveShow();
+loadLastShow();
+checkExportFreshness();
 renderSellPage();
+
+// Offline support
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(function(e) { console.warn('Offline setup failed:', e); });
+}
 </script>
 </body>
 </html>
