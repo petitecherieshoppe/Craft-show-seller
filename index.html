@@ -225,12 +225,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
       <button class="btn btn-danger btn-sm" onclick="endShow()">End Show</button>
     </div>
     <div class="quick-grid" id="sell-grid"></div>
+    <div id="sell-products-wrap">
     <div class="section-lbl" style="margin-top:1.25rem;">Products</div>
     <div class="search-bar">
       <input class="search-input" id="sell-search" placeholder="Search products..." oninput="renderSellProducts()"/>
     </div>
     <div class="cat-tabs" id="sell-cat-tabs"></div>
     <div class="product-grid" id="sell-product-grid"></div>
+    </div>
     <div style="margin-top:1rem;">
       <div class="section-lbl">Recent Sales</div>
       <div id="sales-log"></div>
@@ -246,7 +248,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
   <h1 class="page-title" style="font-size:1.3rem;">Import &amp; Export</h1>
 
   <div class="data-card">
-    <div class="data-card-title">Import Products from MacBook</div>
+    <div class="data-card-title">Import Products from MacBook (optional)</div>
     <p>On the MacBook, open Products and click Send Products to iPad. Then choose that <strong>.json</strong> file here.</p>
     <div class="data-status" id="product-status"></div>
     <input type="file" id="import-products-file" accept=".json,application/json" style="display:none;" onchange="handleProductImport(this)"/>
@@ -553,6 +555,7 @@ function filterSellCat(btn) {
 }
 
 function renderSellProducts() {
+  document.getElementById('sell-products-wrap').style.display = allProducts.length ? '' : 'none';
   var list = sellCatFilter === 'all' ? allProducts : allProducts.filter(function(p) { return p.category === sellCatFilter; });
   var searchVal = (document.getElementById('sell-search').value || '').toLowerCase().trim();
   if (searchVal) {
@@ -560,8 +563,7 @@ function renderSellProducts() {
   }
   var grid = document.getElementById('sell-product-grid');
   if (!list.length) {
-    var msg = allProducts.length ? 'No products match.' : 'No products yet. Go to the Data tab to import them.';
-    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p style="font-size:.85rem;">' + msg + '</p></div>';
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p style="font-size:.85rem;">No products match.</p></div>';
     return;
   }
   grid.innerHTML = list.map(function(p) {
