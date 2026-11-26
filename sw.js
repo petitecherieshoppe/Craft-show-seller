@@ -1,4 +1,4 @@
-var CACHE_NAME = 'craft-show-v3';
+var CACHE_NAME = 'craft-show-v4';
 var URLS_TO_CACHE = ['./','./index.html'];
 
 self.addEventListener('install', function(e) {

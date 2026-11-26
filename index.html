@@ -225,14 +225,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
       <button class="btn btn-danger btn-sm" onclick="endShow()">End Show</button>
     </div>
     <div class="quick-grid" id="sell-grid"></div>
-    <div id="sell-products-wrap">
-    <div class="section-lbl" style="margin-top:1.25rem;">Products</div>
-    <div class="search-bar">
-      <input class="search-input" id="sell-search" placeholder="Search products..." oninput="renderSellProducts()"/>
-    </div>
-    <div class="cat-tabs" id="sell-cat-tabs"></div>
-    <div class="product-grid" id="sell-product-grid"></div>
-    </div>
     <div style="margin-top:1rem;">
       <div class="section-lbl">Recent Sales</div>
       <div id="sales-log"></div>
@@ -246,14 +238,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
 <!-- ═══ DATA PAGE ═══ -->
 <div class="page" id="page-data">
   <h1 class="page-title" style="font-size:1.3rem;">Import &amp; Export</h1>
-
-  <div class="data-card">
-    <div class="data-card-title">Import Products from MacBook (optional)</div>
-    <p>On the MacBook, open Products and click Send Products to iPad. Then choose that <strong>.json</strong> file here.</p>
-    <div class="data-status" id="product-status"></div>
-    <input type="file" id="import-products-file" accept=".json,application/json" style="display:none;" onchange="handleProductImport(this)"/>
-    <button class="btn btn-primary" onclick="document.getElementById('import-products-file').click()">Choose Products File</button>
-  </div>
 
   <div class="data-card">
     <div class="data-card-title">Export Sales to MacBook</div>
@@ -275,7 +259,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;ba
     <div class="data-card-title">About This App</div>
     <p>This is your offline Craft Show Seller for iPad. It works with no WiFi! All data is saved on this iPad.</p>
     <p><strong>Tip:</strong> Open this app at least once a week to keep your data safe. Safari may clear data from apps you haven't used in a while.</p>
-    <p style="font-size:.75rem;color:#aaa;">Version 2.0</p>
+    <p style="font-size:.75rem;color:#aaa;">Version 2.1</p>
   </div>
 </div>
 
@@ -357,7 +341,6 @@ var STORAGE_SALES = 'craftShowSeller_sales';
 var STORAGE_SHOW = 'craftShowSeller_activeShow';
 var STORAGE_LAST_SHOW = 'craftShowSeller_lastShow';
 var STORAGE_BUTTONS = 'craftShowSeller_buttons';
-var STORAGE_PRODUCTS = 'craftShowSeller_products';
 
 var DEFAULT_BUTTONS = [
   {id:'qb_sticker1', name:'1 Sticker', price:2, quantity:1, materials_cost:0.25, labor_cost:0, category:'Stickers'},
@@ -369,8 +352,6 @@ var DEFAULT_BUTTONS = [
 
 // ── State ──
 var quickButtons = [];
-var allProducts = [];
-var sellCatFilter = 'all';
 var buttonDraft = [];
 var allSales = [];
 var activeShow = null;  // {name, venue_cost, started}
@@ -419,10 +400,6 @@ function checkExportFreshness() {
 }
 
 // ── Storage ──
-function loadStoredProducts() {
-  try { allProducts = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || []; }
-  catch(e) { allProducts = []; }
-}
 function loadButtons() {
   var stored = null;
   try { stored = JSON.parse(localStorage.getItem(STORAGE_BUTTONS)); } catch(e) {}
@@ -481,8 +458,6 @@ function renderSellPage() {
     document.getElementById('sell-active').style.display = 'block';
     document.getElementById('sell-show-label').textContent = activeShow.name;
     renderSellGrid();
-    renderSellCatTabs();
-    renderSellProducts();
     updateSellHeader();
     renderSalesLog();
   } else {
@@ -535,56 +510,6 @@ function renderSellGrid() {
   + '<button class="quick-btn" onclick="openCustomSale()">'
   + '<span class="quick-name">Custom Amount</span><span class="quick-price">$ ?</span>'
   + '</button>';
-}
-
-function catLabel(cat) { return String(cat || 'Other').replace(/_/g, ' '); }
-
-function renderSellCatTabs() {
-  var cats = [];
-  allProducts.forEach(function(p) { if (cats.indexOf(p.category) === -1) cats.push(p.category); });
-  if (cats.indexOf(sellCatFilter) === -1) sellCatFilter = 'all';
-  document.getElementById('sell-cat-tabs').innerHTML = ['all'].concat(cats).map(function(c) {
-    return '<button class="cat-tab' + (sellCatFilter === c ? ' active' : '') + '" data-cat="' + esc(c) + '" onclick="filterSellCat(this)">' + (c === 'all' ? 'All' : esc(catLabel(c))) + '</button>';
-  }).join('');
-}
-
-function filterSellCat(btn) {
-  sellCatFilter = btn.getAttribute('data-cat');
-  renderSellCatTabs();
-  renderSellProducts();
-}
-
-function renderSellProducts() {
-  document.getElementById('sell-products-wrap').style.display = allProducts.length ? '' : 'none';
-  var list = sellCatFilter === 'all' ? allProducts : allProducts.filter(function(p) { return p.category === sellCatFilter; });
-  var searchVal = (document.getElementById('sell-search').value || '').toLowerCase().trim();
-  if (searchVal) {
-    list = list.filter(function(p) { return p.name.toLowerCase().indexOf(searchVal) !== -1; });
-  }
-  var grid = document.getElementById('sell-product-grid');
-  if (!list.length) {
-    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p style="font-size:.85rem;">No products match.</p></div>';
-    return;
-  }
-  grid.innerHTML = list.map(function(p) {
-    return '<button class="quick-btn" onclick="tapProduct(\'' + esc(p.id) + '\')">'
-      + '<span class="quick-name">' + esc(p.name) + '</span>'
-      + '<span class="quick-price">$' + Number(p.price).toFixed(2) + '</span>'
-      + '<span class="sold-flash" id="fl-' + esc(p.id) + '">Sold!</span>'
-      + '</button>';
-  }).join('');
-}
-
-function tapProduct(id) {
-  if (tapping[id]) return;
-  var p = allProducts.find(function(x) { return x.id === id; });
-  if (!p) return;
-  tapping[id] = true;
-  setTimeout(function() { tapping[id] = false; }, 400);
-  var fl = document.getElementById('fl-' + id);
-  if (fl) { fl.classList.add('show'); setTimeout(function() { fl.classList.remove('show'); }, 500); }
-  recordSale({ product_id: p.id, product_name: p.name, category: p.category, price: p.price,
-    quantity: 1, materials_cost: p.materials_cost || 0, labor_cost: 0 });
 }
 
 function recordSale(item) {
@@ -746,7 +671,7 @@ function renderSalesLog() {
   var toggleWrap = document.getElementById('sales-toggle-wrap');
   var toggleBtn = document.getElementById('sales-toggle-btn');
   if (!allSales.length) {
-    log.innerHTML = '<div style="text-align:center;color:#aaa;padding:1rem;font-size:.82rem;">No sales yet — tap a button or a product!</div>';
+    log.innerHTML = '<div style="text-align:center;color:#aaa;padding:1rem;font-size:.82rem;">No sales yet — tap a button!</div>';
     toggleWrap.style.display = 'none';
     return;
   }
@@ -827,9 +752,6 @@ function applySaleEdit() {
 // DATA PAGE — Import & Export
 // ═══════════════════════════════════════════════════════════════
 function renderDataPage() {
-  var ps = document.getElementById('product-status');
-  ps.className = 'data-status ' + (allProducts.length ? 'status-ok' : 'status-empty');
-  ps.textContent = allProducts.length ? allProducts.length + ' products loaded' : 'No products loaded yet';
   // Sales status
   var ss = document.getElementById('sales-status');
   var activeSales = allSales.filter(function(s) { return !s.returned; });
@@ -841,34 +763,6 @@ function renderDataPage() {
     ss.className = 'data-status status-empty';
     ss.textContent = 'No sales recorded yet';
   }
-}
-
-// ── Import products ──
-function handleProductImport(input) {
-  var file = input.files[0];
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      var data = JSON.parse(e.target.result);
-      var products = Array.isArray(data) ? data : (data.products || []);
-      var valid = products.filter(function(p) { return p.name && p.price !== undefined && p.id; });
-      if (!valid.length) { toast('That is not a products file', 'error'); return; }
-      valid.forEach(function(p) {
-        p.category = p.category || 'Other';
-        p.materials_cost = parseFloat(p.materials_cost) || 0;
-        p.price = parseFloat(p.price) || 0;
-      });
-      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(valid));
-      allProducts = valid;
-      toast(valid.length + ' products imported!');
-      renderDataPage();
-    } catch(err) {
-      toast('Could not read this file — is it a .json products file?', 'error');
-    }
-  };
-  reader.readAsText(file);
-  input.value = '';
 }
 
 // ── Export sales ──
@@ -949,7 +843,6 @@ function clearAll() {
 // BOOT
 // ═══════════════════════════════════════════════════════════════
 loadButtons();
-loadStoredProducts();
 loadStoredSales();
 loadActiveShow();
 loadLastShow();
